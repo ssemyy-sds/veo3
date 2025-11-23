@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEO3 Video Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="glass-overlay"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>VEO<span class="highlight">3.1</span></h1>
+            </div>
+            <p class="tagline">Next-Gen AI Video Generation</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Left Panel: Controls -->
+            <section class="control-panel glass-card">
+                <div class="input-group">
+                    <label for="promptInput">
+                        <span class="icon">📝</span> Prompt
+                        <span class="badge">Text / JSON</span>
+                    </label>
+                    <textarea id="promptInput" placeholder="Describe your video or paste JSON configuration..." rows="5"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <span class="icon">🖼️</span> Reference Image
+                    </label>
+                    <div class="file-upload-area" id="dropZone">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <span class="upload-icon">☁️</span>
+                            <p>Click or Drop Image Here</p>
+                        </div>
+                        <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                            <img id="imagePreview" src="" alt="Preview">
+                            <button id="removeImageBtn" class="icon-btn">×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label>Aspect Ratio</label>
+                        <div class="toggle-group">
+                            <input type="radio" name="aspect" id="ratio169" value="16:9" checked>
+                            <label for="ratio169" class="toggle-btn">16:9</label>
+                            
+                            <input type="radio" name="aspect" id="ratio916" value="9:16">
+                            <label for="ratio916" class="toggle-btn">9:16</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Resolution</label>
+                        <select id="resolutionSelect" class="custom-select">
+                            <option value="720p">720p HD</option>
+                            <option value="1080p" selected>1080p FHD</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Sound</label>
+                        <label class="switch">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-content">
+                        <span class="sparkles">✨</span> Generate Video
+                    </span>
+                    <div class="progress-bar" id="progressBar"></div>
+                </button>
+            </section>
+
+            <!-- Right Panel: Output -->
+            <section class="output-panel glass-card">
+                <div class="output-header">
+                    <h2>Result</h2>
+                    <div class="status-badge" id="statusBadge">Ready</div>
+                </div>
+                
+                <div class="video-container" id="videoContainer">
+                    <div class="placeholder-state" id="videoPlaceholder">
+                        <div class="loader" id="loader" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Generating VEO3 Magic...</p>
+                        </div>
+                        <div class="empty-state-content" id="emptyState">
+                            <span class="film-icon">🎬</span>
+                            <p>Your creation will appear here</p>
+                        </div>
+                    </div>
+                    <video id="resultVideo" controls style="display: none;"></video>
+                </div>
+
+                <div class="action-bar">
+                    <button id="downloadBtn" class="secondary-btn" disabled>
+                        <span class="icon">⬇️</span> Download
+                    </button>
+                    <button id="shareBtn" class="secondary-btn" disabled>
+                        <span class="icon">🔗</span> Share
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
